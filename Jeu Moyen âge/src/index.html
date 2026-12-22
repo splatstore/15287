@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avant l'hiver</title>
+<meta name="claude:search" content="Jeu de stratégie médiéval au tour par tour, en français, pour 2 à 4 joueurs sur le même écran ou contre l'IA. Sur un plateau illustré de 5 cases sur 5, on améliore ses tours et on assiège celles des autres, sans hasard. Un mode découverte très simple, puis des options à cocher : terrains, spécialisations, entraide, hiver.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<style>/*STYLES*/</style>
+</head>
+<body data-screen="setup">
+<div id="sky"></div>
+
+<main id="setup" hidden>
+  <div class="intro">
+    <h1>Avant l'hiver</h1>
+    <p>Quelques tours, un petit plateau, une action par tour. Abattez celles de vos amis avant qu'ils n'abattent les vôtres.</p>
+    <form id="setup-form"></form>
+    <div class="row go"><button id="resume" class="primary big" hidden>Reprendre ma partie</button><button id="start" class="primary big">Commencer la partie</button><button id="guided">Partie guidée</button><button data-rules>Lire les règles</button></div>
+  </div>
+  <div class="scouting">
+    <div id="preview"></div>
+    <div class="row"><label for="seed">Plateau n°</label><input id="seed" inputmode="numeric" maxlength="6"><button id="reroll">Tirer un autre plateau</button></div>
+  </div>
+</main>
+
+<main id="game" hidden>
+  <header class="bar">
+    <h1>Avant l'hiver</h1>
+    <div id="season"></div>
+    <nav><button id="home">Accueil</button><button id="undo">Annuler</button><button data-rules>Règles</button><button id="sound">Son</button><button id="restart">Rejouer</button></nav>
+  </header>
+  <ul id="players"></ul>
+  <div id="guide" hidden aria-live="polite"><p id="guide-text"></p><button id="guide-close">Quitter le guide</button></div>
+  <div class="field"><div id="board"></div><p id="status"></p></div>
+  <aside><div id="panel"></div><section class="chronicle"><h3>Chronique</h3><ol id="log"></ol></section></aside>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+
+<dialog id="rules" aria-label="Règles du jeu"><div class="top"><h2>Règles du jeu</h2><button data-close>Fermer</button></div><div id="rules-body"></div></dialog>
+<dialog id="confirm" aria-label="Nouvelle partie"><h2>Abandonner cette partie ?</h2><p>La partie en cours sera perdue.</p><div class="row"><button class="primary" data-again="new">Autre plateau</button><button data-again="same">Même plateau</button><button data-again="setup">Changer les réglages</button><button>Continuer la partie</button></div></dialog>
+<dialog id="victory" aria-label="Fin de partie"></dialog>
+
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
